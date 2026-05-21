@@ -1,0 +1,378 @@
+/* ==========================================================================
+   1. RESET, ESTILOS GERAIS E FONTES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fff5f7;
+    color: #4a3b40;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   2. CONTROLO DO EFEITO EMBACIADO
+   ========================================================================== */
+.blurred-background {
+    filter: blur(15px);
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.8s ease-in-out;
+}
+
+.overlay-step {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 245, 247, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+#countdownNumber {
+    font-size: 130px;
+    font-weight: 700;
+    color: #ff4d6d;
+    animation: pulseCount 1s infinite;
+}
+
+#birthdayGreeting {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.manuscript-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #ff4d6d;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+/* Caixa do Cadeado */
+.lock-box {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid #ffffff;
+    padding: 35px 25px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+    max-width: 360px;
+    width: 100%;
+}
+
+.lock-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lock-title {
+    font-size: 22px;
+    color: #ff4d6d;
+    margin-bottom: 8px;
+}
+
+.lock-subtitle {
+    font-size: 14px;
+    color: #6c5a60;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a3b40;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffccd5;
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    color: #4a3b40;
+    outline: none;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.error-msg {
+    color: #d00000;
+    font-size: 12px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.btn-surprise {
+    background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-surprise:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+.btn-lock { width: 100%; }
+
+/* ==========================================================================
+   4. NOVO DESIGN: MURAL DE CARTAS (SEM CUPÕES)
+   ========================================================================== */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffccd5; 
+    color: #ff4d6d;
+    padding: 15px 30px;
+    box-shadow: 0 4px 15px rgba(255, 204, 213, 0.5);
+}
+
+.site-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.nav-start {
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.surprise-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.surprise-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.surprise-intro h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 46px;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+    font-weight: normal;
+}
+
+.surprise-intro p {
+    font-size: 16px;
+    color: #5c4d51;
+}
+
+/* Grelha das Cartas */
+.letters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Envelopes do Mural */
+.letter-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(255, 204, 213, 0.2);
+    border: 1px solid #ffe5ec;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.letter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.15);
+}
+
+.envelope-icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.letter-card:hover .envelope-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.letter-card h3 {
+    font-size: 18px;
+    color: #ff4d6d;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.letter-card p {
+    font-size: 13px;
+    color: #88747a;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   5. SISTEMA DA JANELA MODAL (ABERTURA DA CARTA)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(74, 59, 64, 0.5); /* Sombra de fundo */
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    border-left: 5px solid #ff4d6d;
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    position: relative;
+    text-align: center;
+    animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #88747a;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ff4d6d;
+}
+
+.modal-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5c4d51;
+    text-align: justify;
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   6. ANIMAÇÕES E FLUTUANTES
+   ========================================================================== */
+@keyframes scaleUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseCount {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating-item {
+    position: fixed;
+    bottom: -60px;
+    z-index: 999;
+    pointer-events: none;
+    animation: floatUpAnimation linear forwards;
+}
+
+@keyframes floatUpAnimation {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.site-footer {
+    background-color: #ffccd5;
+    color: #ff4d6d;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   7. EXCLUSIVO IPHONE 11 (MÁX 430PX)
+   ========================================================================== */
+@media (max-width: 430px) {
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .site-title { font-size: 32px; }
+    .surprise-intro h2 { font-size: 34px; }
+    
+    /* Organiza os envelopes numa linha vertical no iPhone 11 */
+    .letters-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .lock-box {
+        max-width: 320px;
+        padding: 25px 20px;
+    }
+    
+    .manuscript-title {
+        font-size: 42px;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+    }
+}

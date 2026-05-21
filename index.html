@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Meu Presente Especial</title>
+    <link rel="stylesheet" href="CSS/estilo.css">
+</head>
+<body>
+
+    <!-- Topo Colorido -->
+    <header class="site-header">
+        <h1 class="site-title">Para o Meu Amor ❤️</h1>
+        <nav class="site-nav">
+            <ul>
+                <li><a href="index.html" class="nav-start">Início</a></li>
+                <li><a href="surpresa.html" class="btn-surprise">Sua Surpresa ✨</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Secção Única com Slide -->
+    <section class="single-section">
+        <h2>Os Nossos Melhores Momentos 📸</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <img src="Img/foto1.jpeg" alt="Foto 1">
+                <img src="Img/foto2.jpeg" alt="Foto 2">
+                <img src="Img/foto3.jpeg" alt="Foto 3">
+                <img src="Img/foto4.jpeg" alt="Foto 4">
+                <img src="Img/foto5.jpeg" alt="Foto 5">
+                <img src="Img/foto6.jpeg" alt="Foto 6">
+                <img src="Img/foto7.jpeg" alt="Foto 7">
+                <img src="Img/foto8.jpeg" alt="Foto 8">
+                <img src="Img/foto9.jpeg" alt="Foto 9">
+                <img src="Img/foto10.jpeg" alt="Foto "10>
+                 <img src="Img/foto1.jpeg" alt="Foto 1">
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Duas Colunas -->
+    <section class="two-columns-section">
+        <!-- Coluna Esquerda Interativa -->
+        <div class="column left-interactive-column">
+            <div class="envelope-container" id="envelopeContainer">
+                
+                <!-- Envelope de Base -->
+                <div class="envelope"></div>
+                
+                <!-- Livro/Carta (Clica para Abrir e Fechar) -->
+                <div class="book-card" id="birthdayBook">
+                    <!-- Capa do Livro (O Bolo) -->
+                    <div class="book-cover">
+                        <div class="cake-icon">🎂</div>
+                        <p class="click-instruction">Clica para abrir</p>
+                    </div>
+                    
+                    <!-- Interior do Livro -->
+                    <div class="book-inside">
+                        <div class="page left-page">
+                            <h3>Feliz</h3>
+                            <p>Meu amor, neste dia tão especial quero desejar-te toda a felicidade do mundo. Tu és a minha pessoa favorita!</p>
+                        </div>
+                        <div class="page right-page">
+                            <h3>Aniversário!</h3>
+                            <p>Que o teu novo ano seja cheio de sorrisos, conquistas e momentos lindos ao meu lado. Amo-te muito!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Coluna Direita (Texto Dedicado e Áudio) -->
+        <div class="column right-text-column">
+            <div class="love-letter-text">
+                <h2>Para Alguém Especial 🌟</h2>
+                <p>Há pessoas que tornam a nossa vida muito mais bonita pelo simples facto de existirem. Tu és, sem dúvida, a melhor parte dos meus dias, o meu porto seguro e o motivo dos meus sorrisos mais sinceros.</p>
+                <p>Obrigado por cada conversa, por cada abraço e por transformares os momentos mais simples em memórias inesquecíveis.</p>
+            </div>
+            
+            <!-- Secção do Leitor de Áudio -->
+            <div class="audio-player-container">
+                <h3>A música que me faz pensar em você 🎵</h3>
+                <audio controls src="audio/Dave  Raindance (ft. Tems).m4a">
+                   
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Colorido -->
+    <footer class="site-footer">
+        <p>Feito com todo o meu amor para o meu amor</p>
+        <p>2026 ❤️</p>
+    </footer>
+
+    <!-- Script de Alternância (Abrir/Fechar) -->
+    <script>
+        const book = document.getElementById('birthdayBook');
+
+        book.addEventListener('click', function(e) {
+            e.stopPropagation(); 
+           
+            book.classList.toggle('open-book');
+        });
+    </script>
+</body>
+</html>

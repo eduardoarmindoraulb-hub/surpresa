@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As Nossas Cartas Especiais ✨</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/sur.css">
+</head>
+<body>
+
+    <!-- ETAPA 3: MURAL DE CARTAS (Sempre presente, mas embaciado inicialmente) -->
+    <div id="finalContent" class="blurred-background">
+        <header class="site-header">
+            <h1 class="site-title">Para o Meu Amor ❤️</h1>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-start">Voltar ao Início</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="surprise-container">
+            <header class="surprise-intro">
+                <h2>As Nossas Memórias em Cartas ✉️</h2>
+                <p>Parabéns por abrires o cadeado! Clica em cada envelope abaixo para leres as mensagens que escrevi especialmente para ti.</p>
+            </header>
+
+            <section class="letters-grid">
+                <div class="letter-card" onclick="openLetterModal('O Dia em que tudo Mudou 🗺️', 'Lembras-te de quando nos conhecemos? Eu nunca imaginei que aquele momento seria o início da história mais bonita da minha vida. Desde esse dia, o meu mundo ganhou mais cor e o meu coração encontrou o lugar dele.')">
+                    <div class="envelope-icon">✉️</div>
+                    <h3>O Início de Tudo</h3>
+                    <p>Clica para abrir esta cartinha...</p>
+                </div>
+
+                <div class="letter-card" onclick="openLetterModal('O que Eu Mais Amo em Ti ✨', 'Amo a tua forma de sorrir, a paciência com que me ouves e a maneira como transformas qualquer dia difícil num momento leve. Tu tens o dom de me fazer sentir a pessoa mais sortuda do universo.')">
+                    <div class="envelope-icon">💝</div>
+                    <h3>O que Amo em Ti</h3>
+                    <p>Clica para abrir esta cartinha...</p>
+                </div>
+
+                <div class="letter-card" onclick="openLetterModal('O Nosso Futuro 🔮', 'Olho para a frente e só consigo ver-nos a construir ainda mais momentos lindos. Quero partilhar contigo cada conquista, apoiar-te nos teus sonhos e segurar a tua mão em todas as fases da vida.')">
+                    <div class="envelope-icon">🔒</div>
+                    <h3>O Nosso Futuro</h3>
+                    <p>Clica para abrir esta cartinha...</p>
+                </div>
+
+                <div class="letter-card" onclick="openLetterModal('Um Promessa de Amor 💍', 'Prometo estar aqui sempre que precisares de um porto seguro, de um abraço apertado ou apenas de alguém para ouvir o teu silêncio. O meu amor por ti cresce a cada novo nascer do sol.')">
+                    <div class="envelope-icon">🌹</div>
+                    <h3>A Minha Promessa</h3>
+                    <p>Clica para abrir esta cartinha...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Obrigado por existires na minha vida! ❤️</p>
+        </footer>
+    </div>
+
+    <!-- JANELA MODAL (Onde a carta se abre) -->
+    <div id="letterModal" class="modal hidden" onclick="closeLetterModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeLetterModal()">&times;</span>
+            <h2 id="modalTitle" class="manuscript-title">Título da Carta</h2>
+            <div id="modalBody" class="modal-text">Texto da carta...</div>
+        </div>
+    </div>
+
+    <!-- CAMADA DE SOBREPOSIÇÃO 1: CONTAGEM REGRESSIVA -->
+    <div id="countdownScreen" class="overlay-step">
+        <div id="countdownNumber">5</div>
+        <div id="birthdayGreeting" class="hidden">
+            <h2 class="manuscript-title">Feliz Aniversário! 🎉</h2>
+            <p>O teu dia especial merece uma grande celebração.</p>
+            <button class="btn-surprise" onclick="goToLockScreen()">Continuar para a Surpresa ✨</button>
+        </div>
+    </div>
+
+    <!-- CAMADA DE SOBREPOSIÇÃO 2: TELA DO CADEADO (MARCAS DE ÁGUA REMOVIDAS/ALTERADAS) -->
+    <div id="lockScreen" class="overlay-step hidden">
+        <div class="lock-box">
+            <div id="lockIcon" class="lock-icon">🔒</div>
+            <h3 class="lock-title">Área Super Secreta</h3>
+            <p class="lock-subtitle">Insere as chaves certas para desbloquear o teu presente:</p>
+            
+            <div class="input-group">
+                <label>O teu aniversário (DD/MM/AAAA):</label>
+                <!-- Alterado placeholder para não dar pistas das datas reais -->
+                <input type="text" id="dateBirthday" placeholder="Dia / Mês / Ano" maxlength="10">
+            </div>
+            
+            <div class="input-group">
+                <label>O dia em que começámos a namorar:</label>
+                <!-- Alterado placeholder para não dar pistas das datas reais -->
+                <input type="text" id="dateAnniversary" placeholder="Dia / Mês / Ano" maxlength="10">
+            </div>
+            
+            <button class="btn-surprise btn-lock" onclick="validateSecretDates()">Desbloquear Segredo 🔑</button>
+            <p id="errorMessage" class="error-msg hidden">Hum... Essa não é a combinação certa. Tenta outra vez! ❤️</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE INTERAÇÃO -->
+    <script>
+        const dateInputs = [document.getElementById('dateBirthday'), document.getElementById('dateAnniversary')];
+        dateInputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+                if (v.length >= 5) v = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+                else if (v.length >= 3) v = `${v.slice(0, 2)}/${v.slice(2)}`;
+                e.target.value = v;
+            });
+        });
+
+        let count = 5;
+        const countElement = document.getElementById('countdownNumber');
+        const greetingElement = document.getElementById('birthdayGreeting');
+
+        const timer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                countElement.innerText = count;
+            } else {
+                clearInterval(timer);
+                countElement.classList.add('hidden');
+                greetingElement.classList.remove('hidden');
+                for (let i = 0; i < 20; i++) { createBalloon(); }
+            }
+        }, 1000);
+
+        function goToLockScreen() {
+            document.getElementById('countdownScreen').classList.add('hidden');
+            document.getElementById('lockScreen').classList.remove('hidden');
+        }
+
+        function validateSecretDates() {
+            const bDay = document.getElementById('dateBirthday').value;
+            const anniv = document.getElementById('dateAnniversary').value;
+            const error = document.getElementById('errorMessage');
+            const lockIcon = document.getElementById('lockIcon');
+
+            // Mantém a validação segura em background com as suas datas
+            if (bDay === '22/05/2007' && anniv === '28/03/2026') {
+                error.classList.add('hidden');
+                lockIcon.innerText = '🔓';
+                lockIcon.style.transform = 'scale(1.2)';
+                
+                setTimeout(() => {
+                    document.getElementById('lockScreen').classList.add('hidden');
+                    document.getElementById('finalContent').classList.remove('blurred-background');
+                    for (let i = 0; i < 25; i++) { createHeart(); }
+                }, 1000);
+            } else {
+                error.classList.remove('hidden');
+            }
+        }
+
+        function openLetterModal(title, text) {
+            if(document.getElementById('finalContent').classList.contains('blurred-background')) return;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = text;
+            document.getElementById('letterModal').classList.remove('hidden');
+        }
+
+        function closeLetterModal() {
+            document.getElementById('letterModal').classList.add('hidden');
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('floating-item');
+            balloon.innerText = ['🎈', '✨', '🎂'][Math.floor(Math.random() * 3)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = Math.random() * 3 + 3 + 's';
+            balloon.style.fontSize = Math.random() * 20 + 25 + 'px';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 5000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-item');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
